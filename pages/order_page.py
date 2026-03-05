@@ -1,5 +1,5 @@
 import allure
-from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from pages.base_page import BasePage
 from locators.order_page_locators import OrderPageLocators
 
@@ -14,7 +14,7 @@ class OrderPage(BasePage):
         self.click_on_element(OrderPageLocators.METRO_FIELD)
         
         # Выбор станции метро
-        metro_locator = (By.XPATH, f"//div[text()='{metro}']")
+        metro_locator = OrderPageLocators.metro_statiom(metro)
         self.click_on_element(metro_locator)
         
         self.send_keys_to_input(OrderPageLocators.PHONE_FIELD, phone)
@@ -25,7 +25,14 @@ class OrderPage(BasePage):
 
     @allure.step("Заполнить вторую форму заказа")
     def fill_second_form(self, date, rent_days, color, comment):
-        self.send_keys_to_input(OrderPageLocators.DATE_FIELD, date)
+        # Вводим дату
+        date_field = self.wait_for_element_clickable(OrderPageLocators.DATE_FIELD)
+        date_field.click()
+        date_field.clear()
+        date_field.send_keys(date)
+        date_field.send_keys(Keys.ENTER)  # Подтверждаем ввод даты
+        
+        # Кликаем на выпадающий список срока аренды
         self.click_on_element(OrderPageLocators.RENT_DROPDOWN)
         
         # Выбор срока аренды
@@ -39,15 +46,25 @@ class OrderPage(BasePage):
         elif color == "grey":
             self.click_on_element(OrderPageLocators.COLOR_CHECKBOX_GREY)
         
+        # Ввод комментария
         self.send_keys_to_input(OrderPageLocators.COMMENT_FIELD, comment)
     
     @allure.step("Нажать кнопку 'Заказать'")
     def click_order_button(self):
         self.click_on_element(OrderPageLocators.ORDER_BUTTON)
+
+    @allure.step("Получить текст всплывающего сообщения")
+    def get_order_popup_text(self):
+        return self.get_text_on_element(OrderPageLocators.CONFIRM_TEXT)
     
     @allure.step("Подтвердить заказ")
     def confirm_order(self):
         self.click_on_element(OrderPageLocators.CONFIRM_BUTTON)
+
+    @allure.step("Получить текст подтверждающего сообщения")
+    def get_number_order_popup_text(self):
+        actual_text = self.get_text_on_element(OrderPageLocators.ORDER_TEXT)
+        return actual_text
     
     @allure.step("Проверить успешное создание заказа")
     def is_order_successful(self):

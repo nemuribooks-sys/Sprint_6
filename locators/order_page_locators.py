@@ -6,8 +6,6 @@ class OrderPageLocators:
     SURNAME_FIELD = (By.XPATH, "//input[@placeholder='* Фамилия']")
     ADDRESS_FIELD = (By.XPATH, "//input[@placeholder='* Адрес: куда привезти заказ']")
     METRO_FIELD = (By.XPATH, "//input[@placeholder='* Станция метро']")
-    METRO_OPTIONS = (By.CLASS_NAME, "select-search__select")
-    METRO_OPTION = (By.XPATH, "//div[@class='select-search__select']//div[text()='{}']")
     PHONE_FIELD = (By.XPATH, "//input[@placeholder='* Телефон: на него позвонит курьер']")
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
 
@@ -18,8 +16,14 @@ class OrderPageLocators:
     COLOR_CHECKBOX_BLACK = (By.ID, "black")
     COLOR_CHECKBOX_GREY = (By.ID, "grey")
     COMMENT_FIELD = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
-    ORDER_BUTTON = (By.XPATH, "//button[text()='Заказать']")
+    ORDER_BUTTON = (By.XPATH, "html/body/div/div/div[2]/div[3]/button[2]")
 
     # Подтверждение
-    CONFIRM_BUTTON = (By.XPATH, "//button[text()='Да']")
-    SUCCESS_POPUP = (By.XPATH, "//div[contains(text(), 'Номер заказа')]")
+    CONFIRM_TEXT = (By.XPATH, "//div[contains(text(), 'Хотите оформить заказ?')]")
+    CONFIRM_BUTTON = (By.XPATH, "html/body/div/div/div[2]/div[5]/div[2]/button[2]")
+    SUCCESS_POPUP = (By.XPATH, "html/body/div/div/div[2]/div[5]/div[1]")
+    ORDER_TEXT = (By.XPATH, "//div[contains(text(), 'Заказ оформлен')]")
+
+    @staticmethod
+    def metro_statiom(metro):
+        return By.XPATH, f"//div[text()='{metro}']"

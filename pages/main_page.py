@@ -19,18 +19,16 @@ class MainPage(BasePage):
     def scroll_to_faq(self):
         self.scroll_to_element(MainPageLocators.FAQ_QUESTIONS)
     
-    @allure.step("Кликнуть на вопрос FAQ с индексом {index}")
-    def click_on_faq_question(self, index):
-        locator = (MainPageLocators.FAQ_QUESTION_BUTTON[0], 
-                  MainPageLocators.FAQ_QUESTION_BUTTON[1].format(index))
-        self.scroll_to_element(locator)
-        self.click_on_element(locator)
+    @allure.step("Кликнуть на вопрос FAQ")
+    def click_on_faq_question(self, question_id):
+        faq_locator = MainPageLocators.faq_question_button(question_id)
+        self.scroll_to_element(faq_locator)
+        self.click_on_element(faq_locator)
     
-    @allure.step("Получить текст ответа на вопрос с индексом {index}")
-    def get_faq_answer_text(self, index):
-        locator = (MainPageLocators.FAQ_ANSWER_TEXT[0], 
-                  MainPageLocators.FAQ_ANSWER_TEXT[1].format(index))
-        return self.get_text_on_element(locator)
+    @allure.step("Получить текст ответа на вопрос")
+    def check_faq_answer_text(self, question_id):
+        answer_locator = MainPageLocators.faq_answer_text(question_id)
+        return self.get_text_on_element(answer_locator)
     
     @allure.step("Скролл до нижней кнопки 'Заказать'")
     def scroll_to_bottom_order_button(self):

@@ -4,6 +4,8 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 
+from curl import MAIN_SITE
+
 # Добавляем корневую директорию в путь поиска модулей
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -15,6 +17,7 @@ def driver(request):
         # options.add_argument("--headless")  # для запуска без GUI
         driver = webdriver.Firefox(options=options)
     
-    driver.get("https://qa-scooter.praktikum-services.ru/")
+    driver.get(MAIN_SITE)
     yield driver
     driver.quit()
+

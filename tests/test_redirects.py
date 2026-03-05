@@ -1,4 +1,5 @@
 import allure
+from curl import MAIN_SITE
 from pages.main_page import MainPage
 from pages.base_page import BasePage
 from selenium.webdriver.support.wait import WebDriverWait
@@ -28,7 +29,7 @@ class TestLogoNavigation:
         main_page.click_on_scooter_logo()
         
         # Проверить, что произошел переход на главную страницу
-        assert base_page.url == "https://qa-scooter.praktikum-services.ru/", "Не удалось перейти на главную страницу"
+        assert base_page.url == MAIN_SITE
     
     @allure.title("Проверка открытия Дзена при клике на логотип Яндекса")
     @allure.description("При клике на логотип Яндекса открывается новая вкладка с главной страницей Дзена")
@@ -40,7 +41,7 @@ class TestLogoNavigation:
         
         # Кликнуть на логотип Яндекса
         main_page.click_on_yandex_logo()
-        
+
         # Переключиться на новую вкладку
         driver.switch_to.window(driver.window_handles[1])
         
@@ -53,7 +54,4 @@ class TestLogoNavigation:
         current_url = driver.current_url
         assert "dzen.ru" in current_url or "yandex.ru" in current_url, \
             f"Ожидался переход на Дзен, получен URL: {current_url}"
-        
-        # Закрыть вкладку и вернуться на исходную
-        driver.close()
-        driver.switch_to.window(driver.window_handles[0])
+      
