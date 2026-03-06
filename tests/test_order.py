@@ -9,7 +9,7 @@ class TestOrderFlow:
     @pytest.mark.parametrize("order_data", [
         (FirstOrder, "верхнюю"),
         (SecondOrder, "верхнюю")
-    ])
+        ])
     def test_order_through_top_button(self, driver, order_data):
         order, button_position = order_data
         main_page = MainPage(driver)

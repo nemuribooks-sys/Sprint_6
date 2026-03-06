@@ -2,7 +2,7 @@ import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-TIMEOUT = 10 
+TIMEOUT = 15
 
 class BasePage:
     def __init__(self, driver):

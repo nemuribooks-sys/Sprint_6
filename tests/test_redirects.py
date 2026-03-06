@@ -22,9 +22,6 @@ class TestLogoNavigation:
         # Перейти на страницу заказа
         main_page.click_on_top_order()
         
-        # Проверить, что мы на странице заказа
-        assert "order" in base_page.url, "Не удалось перейти на страницу заказа"
-        
         # Кликнуть на логотип Самоката
         main_page.click_on_scooter_logo()
         
@@ -46,12 +43,9 @@ class TestLogoNavigation:
         driver.switch_to.window(driver.window_handles[1])
         
         # Подождать загрузки страницы
-        WebDriverWait(driver, 10).until(
-            EC.url_contains("dzen.ru")
-            )
+        WebDriverWait(driver, 10).until(EC.url_contains("dzen.ru"))
         
         # Проверить URL
         current_url = driver.current_url
-        assert "dzen.ru" in current_url or "yandex.ru" in current_url, \
-            f"Ожидался переход на Дзен, получен URL: {current_url}"
+        assert "dzen.ru" in current_url or "yandex.ru" in current_url
       

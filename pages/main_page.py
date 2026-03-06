@@ -41,3 +41,7 @@ class MainPage(BasePage):
     @allure.step("Кликнуть на логотип 'Яндекс'")
     def click_on_yandex_logo(self):
         self.click_on_element(MainPageLocators.YANDEX_LOGO)
+
+    @allure.step("Подождать кликабельности FAQ раздела")
+    def wait_for_faq_clickable(self):
+        self.wait_for_element_clickable(MainPageLocators.FAQ_QUESTIONS)
