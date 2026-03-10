@@ -46,3 +46,15 @@ class BasePage:
     @allure.step("Подождать кликабельности элемента")
     def wait_for_element_clickable(self, locator, timeout=TIMEOUT):
         return WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
+    
+    @allure.step("Проверить отсутствие элемента")
+    def is_element_not_present(self, locatol, timeout=TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(EC.presence_of_element_located(locatol))
+    
+    @allure.step("Переход на другую вкладку")
+    def switching_to_another_tab(self):
+        self.driver.switch_to.window(self.driver.window_handles[1])
+
+    @allure.step("Метод получения текущего URL")
+    def get_current_url(self, timeout=TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(EC.url_contains("dzen.ru"))

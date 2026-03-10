@@ -8,6 +8,7 @@ class MainPageLocators:
     # Логотипы
     SCOOTER_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoScooter__')]")
     YANDEX_LOGO = (By.XPATH, "//a[contains(@class, 'Header_LogoYandex__')]")
+    DZEN = (By.XPATH, "//*[@id='dzen-header']")
 
     # Куки 
     COOKIE_ACCEPT_BUTTON = (By.ID, "rcc-confirm-button")
@@ -19,5 +20,6 @@ class MainPageLocators:
     def faq_question_button(question_id):
         return By.XPATH, f"//div[@id='accordion__heading-{question_id}']"
     
+    @staticmethod
     def faq_answer_text(question_id): 
         return By.XPATH, f"//div[@id='accordion__panel-{question_id}']"

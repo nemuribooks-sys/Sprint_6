@@ -1,6 +1,5 @@
 import allure
 import pytest
-import time
 from data import FAQ
 from pages.main_page import MainPage
 
@@ -14,7 +13,6 @@ class TestFaqSection:
         main_page.scroll_to_faq()
         main_page.wait_for_faq_clickable()
         main_page.click_on_faq_question(faq_question_button)
-        time.sleep(1)  # Пауза после клика для открытия ответа
         
         # Получаем фактический текст ответа
         actual_text = main_page.check_faq_answer_text(faq_question_button)

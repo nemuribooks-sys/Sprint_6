@@ -16,13 +16,13 @@ class OrderPageLocators:
     COLOR_CHECKBOX_BLACK = (By.ID, "black")
     COLOR_CHECKBOX_GREY = (By.ID, "grey")
     COMMENT_FIELD = (By.XPATH, "//input[@placeholder='Комментарий для курьера']")
-    ORDER_BUTTON = (By.XPATH, "html/body/div/div/div[2]/div[3]/button[2]")
+    ORDER_BUTTON = (By.XPATH, "//div[@class='Order_Content__bmtHS']//button[text()='Заказать']")
 
     # Подтверждение
     CONFIRM_TEXT = (By.XPATH, "//div[contains(text(), 'Хотите оформить заказ?')]")
-    CONFIRM_BUTTON = (By.XPATH, "html/body/div/div/div[2]/div[5]/div[2]/button[2]")
-    SUCCESS_POPUP = (By.XPATH, "html/body/div/div/div[2]/div[5]/div[1]")
-    ORDER_TEXT = (By.XPATH, "//div[contains(text(), 'Заказ оформлен')]")
+    CONFIRM_BUTTON = (By.XPATH, "//div[contains(@class, 'Order_Modal')]//button[text()='Да']")
+    SUCCESS_POPUP = (By.XPATH, "//div[contains(@class, 'Order_Modal') and contains(., 'Заказ оформлен')]")
+    ORDER_TEXT = (By.XPATH, "//div[contains(@class, 'Order_ModalHeader') and contains(text(), 'Заказ оформлен')]")
 
     @staticmethod
     def metro_statiom(metro):

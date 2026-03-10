@@ -1,9 +1,8 @@
 import allure
 from curl import MAIN_SITE
+
 from pages.main_page import MainPage
 from pages.base_page import BasePage
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 @allure.feature("Навигация по логотипам")
 @allure.story("Проверка перехода по логотипам Самоката и Яндекса")
@@ -14,7 +13,6 @@ class TestLogoNavigation:
     @allure.description("При клике на логотип Самоката происходит переход на главную страницу сервиса")
     def test_scooter_logo_navigation(self, driver):
         main_page = MainPage(driver)
-        base_page = BasePage(driver)
         
         # Принять куки
         main_page.accept_cookies()
@@ -26,12 +24,13 @@ class TestLogoNavigation:
         main_page.click_on_scooter_logo()
         
         # Проверить, что произошел переход на главную страницу
-        assert base_page.url == MAIN_SITE
+        assert main_page.url == MAIN_SITE
     
     @allure.title("Проверка открытия Дзена при клике на логотип Яндекса")
     @allure.description("При клике на логотип Яндекса открывается новая вкладка с главной страницей Дзена")
     def test_yandex_logo_navigation(self, driver):
         main_page = MainPage(driver)
+        base_page = BasePage(driver)
         
         # Принять куки
         main_page.accept_cookies()
@@ -40,10 +39,10 @@ class TestLogoNavigation:
         main_page.click_on_yandex_logo()
 
         # Переключиться на новую вкладку
-        driver.switch_to.window(driver.window_handles[1])
+        base_page.switching_to_another_tab()
         
         # Подождать загрузки страницы
-        WebDriverWait(driver, 10).until(EC.url_contains("dzen.ru"))
+        base_page.get_current_url()
         
         # Проверить URL
         current_url = driver.current_url

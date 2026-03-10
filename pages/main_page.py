@@ -25,11 +25,6 @@ class MainPage(BasePage):
         self.scroll_to_element(faq_locator)
         self.click_on_element(faq_locator)
     
-    @allure.step("Получить текст ответа на вопрос")
-    def check_faq_answer_text(self, question_id):
-        answer_locator = MainPageLocators.faq_answer_text(question_id)
-        return self.get_text_on_element(answer_locator)
-    
     @allure.step("Скролл до нижней кнопки 'Заказать'")
     def scroll_to_bottom_order_button(self):
         self.scroll_to_element(MainPageLocators.BOTTOM_ORDER_BUTTON)
@@ -45,3 +40,14 @@ class MainPage(BasePage):
     @allure.step("Подождать кликабельности FAQ раздела")
     def wait_for_faq_clickable(self):
         self.wait_for_element_clickable(MainPageLocators.FAQ_QUESTIONS)
+
+    @allure.step("Получить текст ответа на вопрос")
+    def check_faq_answer_text(self, question_id, wait_for_visible=True):
+        answer_locator = MainPageLocators.faq_answer_text(question_id)
+        if wait_for_visible:
+            self.wait_for_element(answer_locator)
+            return self.get_text_on_element(answer_locator)
+        
+    @allure.step("Дождаться изменения URL")
+    def wait_for_url_change(self):
+        self.driver.switch_to.window(self.driver.window_handles[1])

@@ -4,7 +4,6 @@ from selenium.webdriver.firefox.options import Options
 
 from curl import MAIN_SITE
 
-
 @pytest.fixture(scope="function") 
 def driver():
     options = Options()
