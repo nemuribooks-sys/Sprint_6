@@ -1,0 +1,50 @@
+import allure
+from curl import MAIN_SITE
+
+from pages.main_page import MainPage
+from pages.base_page import BasePage
+
+@allure.feature("Навигация по логотипам")
+@allure.story("Проверка перехода по логотипам Самоката и Яндекса")
+
+class TestLogoNavigation:
+    
+    @allure.title("Проверка перехода на главную страницу при клике на логотип 'Самокат'")
+    @allure.description("При клике на логотип Самоката происходит переход на главную страницу сервиса")
+    def test_scooter_logo_navigation(self, driver):
+        main_page = MainPage(driver)
+        
+        # Принять куки
+        main_page.accept_cookies()
+        
+        # Перейти на страницу заказа
+        main_page.click_on_top_order()
+        
+        # Кликнуть на логотип Самоката
+        main_page.click_on_scooter_logo()
+        
+        # Проверить, что произошел переход на главную страницу
+        assert main_page.url == MAIN_SITE
+    
+    @allure.title("Проверка открытия Дзена при клике на логотип Яндекса")
+    @allure.description("При клике на логотип Яндекса открывается новая вкладка с главной страницей Дзена")
+    def test_yandex_logo_navigation(self, driver):
+        main_page = MainPage(driver)
+        base_page = BasePage(driver)
+        
+        # Принять куки
+        main_page.accept_cookies()
+        
+        # Кликнуть на логотип Яндекса
+        main_page.click_on_yandex_logo()
+
+        # Переключиться на новую вкладку
+        base_page.switching_to_another_tab()
+        
+        # Подождать загрузки страницы
+        base_page.get_current_url()
+        
+        # Проверить URL
+        current_url = driver.current_url
+        assert "dzen.ru" in current_url or "yandex.ru" in current_url
+      
